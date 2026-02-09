@@ -38,6 +38,7 @@ backtracking-ratio-measurements/
 ├── README.md                          # This file
 ├── requirements.txt                   # Python dependencies
 ├── LICENSE                            # MIT License
+├── run_all_tests.py                   # ⭐ Run all 10 mechanism tests
 ├── figures/
 │   ├── figure2_ksat.py               # Phase transition plot
 │   ├── figure2_ksat.pdf              # Generated figure
@@ -86,12 +87,26 @@ pip install -r requirements.txt
 ### Reproducing Main Results
 
 ```bash
+# (Optional) Regenerate all data files from scratch
+cd data_generation
+python generate_data.py              # Glass + percolation data
+python verify_calculations.py        # Numerical verification
+python thermodynamic_measurement.py  # Experimental thermodynamics
+cd ..
+
+# Run ALL 10 mechanism tests at once (recommended)
+python run_all_tests.py              # ~15 minutes, runs all tests sequentially
+
+# OR run tests individually
+cd mechanism_tests
+python test01_percolation_analysis.py
+python test02_survey_propagation.py
+# ... (run all 10 tests)
+cd ..
+
 # Generate Figure 2: Phase transition in (2+ε)-SAT
 cd figures
 python figure2_ksat.py
-
-# Run mechanism tests (all 10 tests)
-cd ../mechanism_tests
 python test01_percolation_analysis.py
 python test02_survey_propagation.py
 # ... (run all 10 tests)
@@ -206,21 +221,6 @@ See [docs/REPRODUCTION.md](docs/REPRODUCTION.md) for detailed instructions on re
 
 ---
 
-## Citation
-
-If you use this code or data, please cite:
-
-```bibtex
-@article{recheshter2026backtracking,
-  title={Constraint Topology and Phase Transitions in Boolean Satisfiability: 
-         The Backtracking Ratio as a Complexity Order Parameter},
-  author={Recheshter, Alfred},
-  journal={Physical Review X},
-  year={2026},
-  note={Submitted}
-}
-```
-
 ---
 
 ## License
@@ -232,7 +232,7 @@ MIT License - see [LICENSE](LICENSE) file.
 ## Contact
 
 **Alfred Recheshter**  
-Entelec AI Protocol  
+Entelec AI Protocol, USA  
 Email: rchshtr@entelec.ai  
 Repository: https://github.com/rchshtr/backtracking-ratio-measurements
 
@@ -240,9 +240,9 @@ Repository: https://github.com/rchshtr/backtracking-ratio-measurements
 
 ## Acknowledgments
 
-This research was conducted in collaboration with Claude Sonnet 4.5 (Anthropic AI) for theoretical framework development and experimental design. All data collection, analysis, and validation performed by A.R.
+This research was conducted using Entelec AI infrastructure and computational resources. The author acknowledges Entelec AI for supporting the experimental framework, data collection, and analysis capabilities that enabled this work.
 
 ---
 
 **Last Updated:** February 8, 2026  
-**Paper Status:** Submitted to Physical Review X
+**Paper Status:** Preprint in preparation
