@@ -88,6 +88,14 @@ TESTS = [
         'file': 'test10_conflict_width_analysis.py',
         'description': 'Conflict width shows no transition',
         'expected': 'NEGATIVE'
+    },
+    {
+        'number': 11,
+        'name': 'Quantum Algorithm Testing',
+        'file': 'test11_quantum_sat_simulator.py',
+        'description': 'Quantum achieves ℛ=0 but Landauer bound persists',
+        'expected': 'POSITIVE (partial)'
+    }
     }
 ]
 

@@ -12,7 +12,7 @@ Experimental code and data repository for:
 
 ## Abstract
 
-This repository contains all experimental code, data, and analysis scripts for measuring the Backtracking Ratio (ℛ) as a complexity order parameter. We demonstrate that ℛ ≈ 0 for P-class problems and ℛ ≈ 1 for NP-complete 3-SAT, with a sharp phase transition at εc ≈ 0.67 in hybrid (2+ε)-SAT systems. The repository includes 10 mechanism tests that systematically ruled out standard explanations (percolation, RSB, branching, rigidity, symmetry, coherence, chaos, clustering, entrapment, width), establishing the transition as **emergent combinatorial jamming**.
+This repository contains all experimental code, data, and analysis scripts for measuring the Backtracking Ratio (ℛ) as a complexity order parameter. We demonstrate that ℛ ≈ 0 for P-class problems and ℛ ≈ 1 for NP-complete 3-SAT, with a sharp phase transition at εc ≈ 0.67 in hybrid (2+ε)-SAT systems. The repository includes 11 tests (10 classical + 1 quantum) that systematically ruled out standard explanations (percolation, RSB, branching, rigidity, symmetry, coherence, chaos, clustering, entrapment, width), establishing the transition as **emergent combinatorial jamming**.
 
 ---
 
@@ -38,7 +38,7 @@ backtracking-ratio-measurements/
 ├── README.md                          # This file
 ├── requirements.txt                   # Python dependencies
 ├── LICENSE                            # MIT License
-├── run_all_tests.py                   # ⭐ Run all 10 mechanism tests
+├── run_all_tests.py                   # ⭐ Run all 11 tests (10 classical + 1 quantum)
 ├── figures/
 │   ├── figure2_ksat.py               # Phase transition plot
 │   ├── figure2_ksat.pdf              # Generated figure
@@ -54,7 +54,8 @@ backtracking-ratio-measurements/
 │   ├── test07_decision_backaction_analysis.py  # Test #7: Chaos/entropy
 │   ├── test08_cluster_shattering_fast.py       # Test #8: Solution clustering
 │   ├── test09_topological_entrapment_analysis.py  # Test #9: Backtrack depth
-│   └── test10_conflict_width_analysis.py       # Test #10: Conflict multiplicity
+│   ├── test10_conflict_width_analysis.py       # Test #10: Conflict multiplicity
+│   └── test11_quantum_sat_simulator.py         # Test #11: Quantum algorithms
 ├── data/
 │   ├── hybrid_sat_raw_data.json      # (2+ε)-SAT experimental data
 │   ├── percolation_data.json         # Test #1 results
@@ -94,7 +95,7 @@ python verify_calculations.py        # Numerical verification
 python thermodynamic_measurement.py  # Experimental thermodynamics
 cd ..
 
-# Run ALL 10 mechanism tests at once (recommended)
+# Run ALL 11 tests (10 classical + 1 quantum) at once (recommended)
 python run_all_tests.py              # ~15 minutes, runs all tests sequentially
 
 # OR run tests individually
@@ -207,7 +208,7 @@ See [docs/REPRODUCTION.md](docs/REPRODUCTION.md) for detailed instructions on re
 
 **Estimated reproduction time:**
 - Figure 2 (phase transition): ~30 seconds
-- All 10 mechanism tests: ~15 minutes total
+- All 11 tests (10 classical + 1 quantum): ~15 minutes total
 - Thermodynamic analysis: ~1 minute
 
 ---
